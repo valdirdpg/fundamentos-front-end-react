@@ -14,7 +14,7 @@ export const ContadorGlobal: FC = () => {
     return (
         <div className={"gap-y-2"} >
             <h2 className={"text-2xl"}>Contador: {contador}</h2>
-            <input value={contador} onChange={(e) => setContador(Number(e.target.value))} className={"border border-gray-600 rounded px-2 py-1"} />
+            {/* <input value={contador} onChange={(e) => setContador(e.target.value)} className={"border border-gray-600 rounded px-2 py-1"} /> */}
             <div className={"flex gap-x-4 gap-y-2 mt-4"}>
                 <ButtonBlue incrementar={()=>{setContador(contador + 1)}}>Incrementar</ButtonBlue>
                 <ButtonRed decrementar={()=>{setContador(contador - 1)}}>Decrementar</ButtonRed>

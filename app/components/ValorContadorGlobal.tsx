@@ -10,7 +10,7 @@ export const ValorContadorGlobal = () => {
 
     return (
         <div className={"gap-y-2"} >
-            <h2 className={"text-2xl"}>Contador: {contador}</h2>
+            <h2 className={"text-2xl"}>Valor do Contador Global: {contador}</h2>
         </div>
     );
 

@@ -31,9 +31,9 @@ const Page = ({ params }: { params: Promise<{ nome: string }> }) => {
 };
 * */
 
-import MeuNome from '../../components/MeuNome';
-import { ListTest } from '../../components/ListTest';
-import { Imagem } from '../../components/Imagem';
+import MeuNome from '../../../components/MeuNome';
+import { ListTest } from './../../../components/ListTest';
+import { Imagem } from './../../../components/Imagem';
 import Link from 'next/link';
 import { Suspense } from "react";
 
@@ -73,7 +73,7 @@ const Page = ({ params }: PageProps) => {
 
                 <Link
                     className={"bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"}
-                    href={"/nivel-0"}
+                    href={"/"}
                 >
                     Voltar para a página anterior
                 </Link>

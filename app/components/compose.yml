@@ -1,0 +1,64 @@
+services:
+  services:
+    labrasoft-api:
+      image: eclipse-temurin:17-jdk-jammy
+      container_name: labrasoft-donations-backend
+      volumes:
+        - .:/app:ro
+      working_dir: /app
+      command: java -jar /app/api/donations-0.0.1-SNAPSHOT.jar --server.port=8080
+      environment:
+        SPRING_DATASOURCE_URL: jdbc:postgresql://labrasoft-postgres:5432/root
+        SPRING_DATASOURCE_USERNAME: root
+        SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+        SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+        SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect
+        SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      depends_on:
+        labrasoft-postgres:
+          condition: service_healthy
+      ports:
+        - "3109:8080"
+      restart: always
+      networks:
+        - rede_interna
+
+    db:
+      image: postgres:17
+      container_name: labrasoft-donations-postgres
+      environment:
+        POSTGRES_DB: root
+        POSTGRES_USER: root
+        POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      volumes:
+        - labrasoft_postgres_data:/var/lib/postgresql/data
+      healthcheck:
+        test: [ "CMD-SHELL", "pg_isready -U root -d root" ]
+        interval: 10s
+        timeout: 5s
+        retries: 10
+      restart: always
+      networks:
+        - rede_interna
+
+
+  app:
+    image: webdevops/php-apache:8.4
+    container_name: labrasoft-donations_app
+    restart: always
+    ports:
+      - "3108:80"
+    environment:
+      - WEB_DOCUMENT_ROOT=/var/www/html
+    volumes:
+      # Mantemos o volume aqui para o Apache servir os arquivos
+      - ./www:/var/www/html
+    networks:
+      - rede_interna
+
+volumes:
+  labrasoft_postgres_data:
+
+networks:
+  rede_interna:
+    driver: bridge

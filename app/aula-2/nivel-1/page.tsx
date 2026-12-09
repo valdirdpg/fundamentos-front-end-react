@@ -1,4 +1,4 @@
-import {Contador} from "../components/Contador";
+import {Contador} from "../../components/Contador";
 const Page = () => {
     return (
         <div className={'flex flex-col items-center justify-center gap-y-4'}>
