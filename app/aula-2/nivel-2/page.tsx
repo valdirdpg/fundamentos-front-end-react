@@ -1,5 +1,5 @@
-import {ContadorGlobal} from "../components/ContadorGlobal";
-import {ValorContadorGlobal} from "../components/ValorContadorGlobal";
+import {ContadorGlobal} from "../../components/ContadorGlobal";
+import {ValorContadorGlobal} from "../../components/ValorContadorGlobal";
 
 const Page = () => (
         <div className={'flex flex-col items-center justify-center gap-y-4'}>

@@ -4,6 +4,9 @@ import {FC, MouseEventHandler, ReactNode} from "react";
 
 interface ButtonProps {
     children: ReactNode;
+    incrementar?: MouseEventHandler<HTMLButtonElement>;
+    decrementar?: MouseEventHandler<HTMLButtonElement>;
+    limpar?: MouseEventHandler<HTMLButtonElement>;
     onClick?: MouseEventHandler<HTMLButtonElement>;
     className?: string;
 }

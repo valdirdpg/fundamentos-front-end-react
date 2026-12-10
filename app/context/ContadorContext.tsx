@@ -24,7 +24,7 @@ export const ContadorProvider = ({
         const contadorSessionStotrage = localStorage.getItem("contador") ?? 0;
         if (contadorSessionStotrage!== null) {
             //console.log("contadorSessionStotrage", contadorSessionStotrage);
-            setContador(contadorSessionStotrage ? parseInt(contadorSessionStotrage) : 0);
+            setContador(Number(contadorSessionStotrage));
         }
         console.log("Contador atualizado:", contador);
     }, []);

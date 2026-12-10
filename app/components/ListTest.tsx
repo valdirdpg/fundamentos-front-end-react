@@ -1,5 +1,5 @@
 import {FC} from "react";
-import {map} from "lodash";
+//import {map} from "lodash";
 const listTest = [
     "Valdir",
     "Joao",
@@ -7,7 +7,7 @@ const listTest = [
     "Jose",
     "Cristina"
 ]
-type testeLista = {nome: String; idade: number; profissao: String;};
+type testeLista = {nome: string; idade: number; profissao: string;};
 export const ListTest: FC<testeLista> = ({nome,idade,profissao}) => {
     const people = listTest.map((person,i) => <li key={`person-${i}`}>{person}</li>);
     return (

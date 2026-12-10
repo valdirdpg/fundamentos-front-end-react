@@ -38,6 +38,11 @@ export default function Home() {
                             Aula 3 - Bibliotecas da Comunidade (Community Libraries)
                         </Link>
                     </li>
+                    <li>
+                        <Link className="underline hover:text-blue-500" href="/aula-4">
+                            Aula 4 - Autenticação e Permissão (AuthN & AuthZ)
+                        </Link>
+                    </li>
                 </ol>
             </main>
 
